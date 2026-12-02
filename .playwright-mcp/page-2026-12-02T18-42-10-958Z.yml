@@ -1,0 +1,43 @@
+- generic [active] [ref=f3e1]:
+  - navigation [ref=f3e2]:
+    - generic [ref=f3e3] [cursor=pointer]: TechShop
+    - generic [ref=f3e4]:
+      - generic [ref=f3e5] [cursor=pointer]: Products
+      - generic [ref=f3e6] [cursor=pointer]:
+        - text: Cart
+        - generic [ref=f3e10]: "2"
+  - generic [ref=f3e89]:
+    - heading "Shopping Cart" [level=2] [ref=f3e92]
+    - generic [ref=f3e94]:
+      - generic [ref=f3e95]:
+        - heading "Cart Items (2)" [level=3] [ref=f3e97]
+        - generic [ref=f3e98]:
+          - img "Wireless Headphones" [ref=f3e99]
+          - generic [ref=f3e100]:
+            - generic [ref=f3e101]: Wireless Headphones
+            - generic [ref=f3e102]: $88.19 each
+          - spinbutton [ref=f3e103]: "1"
+          - generic [ref=f3e104]: $88.19
+          - button "Remove" [ref=f3e105] [cursor=pointer]
+        - generic [ref=f3e106]:
+          - img "USB-C Hub" [ref=f3e107]
+          - generic [ref=f3e108]:
+            - generic [ref=f3e109]: USB-C Hub 7-in-1
+            - generic [ref=f3e110]: $34.47 each
+          - spinbutton [ref=f3e111]: "1"
+          - generic [ref=f3e112]: $34.47
+          - button "Remove" [ref=f3e113] [cursor=pointer]
+      - generic [ref=f3e114]:
+        - heading "Order Summary" [level=3] [ref=f3e115]
+        - generic [ref=f3e116]:
+          - generic [ref=f3e117]: Subtotal
+          - generic [ref=f3e118]: $122.66
+        - generic [ref=f3e119]:
+          - generic [ref=f3e120]: Shipping
+          - generic [ref=f3e121]: $4.99
+        - generic [ref=f3e122]:
+          - generic [ref=f3e123]: Total
+          - generic [ref=f3e124]: $127.65
+        - button "Proceed to Checkout" [ref=f3e125] [cursor=pointer]
+        - button "Continue Shopping" [ref=f3e126] [cursor=pointer]
+  - generic [ref=f3e87]: USB-C Hub 7-in-1 added to cart!

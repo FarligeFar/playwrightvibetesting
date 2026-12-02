@@ -1,0 +1,2 @@
+[      55ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3000/favicon.ico:1
+[   22903ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://loremflickr.com/400/400/usb,hub,technology?lock=42:1

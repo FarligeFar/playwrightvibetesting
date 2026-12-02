@@ -1,0 +1,13 @@
+- generic [active] [ref=f3e1]:
+  - navigation [ref=f3e2]:
+    - generic [ref=f3e3] [cursor=pointer]: TechShop
+    - generic [ref=f3e4]:
+      - generic [ref=f3e5] [cursor=pointer]: Products
+      - generic [ref=f3e6] [cursor=pointer]:
+        - text: Cart
+        - generic [ref=f3e10]: "2"
+  - generic [ref=f3e177]:
+    - generic [ref=f3e178]: ✓
+    - heading "Order Placed!" [level=2] [ref=f3e179]
+    - paragraph [ref=f3e180]: Your order has been placed successfully.
+    - button "Continue Shopping" [ref=f3e181] [cursor=pointer]
