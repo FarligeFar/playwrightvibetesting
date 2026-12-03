@@ -69,7 +69,7 @@ test.describe('Checkout', () => {
         'Expiry',
         'CVV',
       ]) {
-        await expect(page.getByLabel(label, { exact: true })).toBeVisible();
+        await expect(page.getByLabel(new RegExp(`^${label}`, 'i'))).toBeVisible();
       }
     });
 

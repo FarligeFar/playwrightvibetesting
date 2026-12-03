@@ -23,7 +23,7 @@ export class CatalogPage {
     this.productImages = page.locator('#products-grid .product-card img');
     this.allOriginalPrices = page.locator('#products-grid .price-original');
     this.allDiscountedPrices = page.locator('#products-grid .price-discounted');
-    this.allQtyInputs = page.locator('#products-grid .qty-input');
+    this.allQtyInputs = page.locator('#products-grid').getByRole('spinbutton');
     this.cartBadge = page.locator('#cart-count');
     this.navCart = page.getByRole('navigation').getByText('Cart');
     this.navProducts = page.getByRole('navigation').getByText('Products');

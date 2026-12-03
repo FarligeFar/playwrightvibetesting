@@ -46,8 +46,9 @@ test.describe('Catalog', () => {
       for (let i = 0; i < count; i++) {
         const img = catalogPage.productImages.nth(i);
         await expect(img).toHaveAttribute('alt', /.+/);
-        const loaded = await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0);
-        expect(loaded).toBe(true);
+        await expect
+          .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+          .toBe(true);
       }
     });
 
@@ -120,8 +121,9 @@ test.describe('Catalog', () => {
       const hubImg = catalogPage.cardImage('USB-C Hub 7-in-1');
       await expect(hubImg).toBeVisible();
 
-      const loaded = await hubImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0);
-      expect(loaded).toBe(true);
+      await expect
+        .poll(() => hubImg.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+        .toBe(true);
       await expect(catalogPage.cardAddButton('USB-C Hub 7-in-1')).toBeEnabled();
     });
 
@@ -154,8 +156,13 @@ test.describe('Catalog', () => {
     });
 
     test('CAT-EDGE-03 Long description wraps within Mechanical Keyboard card without horizontal overflow', async ({ catalogPage }) => {
-      const cardBox = await catalogPage.card('Mechanical Keyboard').boundingBox();
-      const descBox = await catalogPage.cardDescription('Mechanical Keyboard').boundingBox();
+      const card = catalogPage.card('Mechanical Keyboard');
+      const desc = catalogPage.cardDescription('Mechanical Keyboard');
+      await expect(card).toBeVisible();
+      await expect(desc).toBeVisible();
+
+      const cardBox = await card.boundingBox();
+      const descBox = await desc.boundingBox();
 
       expect(cardBox).not.toBeNull();
       expect(descBox).not.toBeNull();

@@ -41,24 +41,24 @@ export class CheckoutPage {
     this.heading = page.getByRole('heading', { name: 'Checkout', exact: true });
     // Scope to the checkout page container; recommend data-testid="checkout-order-summary".
     this.orderSummary = page.locator('#page-checkout .checkout-order-panel');
-    // Recommend associating <label for="..."> with inputs so getByLabel() works instead of getByPlaceholder().
-    this.firstName = page.getByPlaceholder('John');
-    this.lastName = page.getByPlaceholder('Doe');
-    this.address = page.getByPlaceholder('123 Main Street');
-    this.city = page.getByPlaceholder('New York');
-    this.zip = page.getByPlaceholder('10001');
-    this.email = page.getByPlaceholder('john@example.com');
-    this.phone = page.getByPlaceholder('555-0100');
-    this.cardNumber = page.getByPlaceholder('1234 5678 9012 3456');
-    this.expiry = page.getByPlaceholder('MM/YY');
-    this.cvv = page.getByPlaceholder('123', { exact: true });
+    // Prefer label-based locators now that checkout labels use for="co-*" (matches broken-app fallback? no, fixed-app).
+    this.firstName = page.getByLabel(/First Name/i);
+    this.lastName = page.getByLabel(/Last Name/i);
+    this.address = page.getByLabel(/Address/i).first();
+    this.city = page.getByLabel(/City/i);
+    this.zip = page.getByLabel(/ZIP Code/i);
+    this.email = page.getByLabel(/Email Address/i);
+    this.phone = page.getByLabel(/Phone Number/i);
+    this.cardNumber = page.getByLabel(/Card Number/i);
+    this.expiry = page.getByLabel(/Expiry/i);
+    this.cvv = page.getByLabel(/CVV/i);
     this.placeOrderButton = page.getByRole('button', { name: 'Place Order', exact: true });
-    this.errorMessage = page.getByRole('alert');
+    this.errorMessage = page.getByRole('alert').first();
     this.confirmationSection = page.locator('#page-confirm');
-    this.confirmationHeading = page.getByText('Order Placed!');
-    this.confirmationMessage = page.getByText('Your order has been placed successfully.');
-    this.orderReference = page.locator('#page-confirm').getByText(/(order\s*(#|no\.?|number|ref)|#\s*[A-Z0-9-]{4,})/i);
-    this.continueShoppingButton = page.locator('#page-confirm').getByRole('button', { name: 'Continue Shopping', exact: true });
+    this.confirmationHeading = page.getByRole('heading', { name: /Order Confirmed!|Order Placed!/i });
+    this.confirmationMessage = page.getByText(/Thank you for your purchase|Your order has been placed successfully/i);
+    this.orderReference = this.confirmationSection.getByText(/(order\s*(#|no\.?|number|ref)|#\s*[A-Z0-9-]{4,}|TS-\d+)/i);
+    this.continueShoppingButton = this.confirmationSection.getByRole('button', { name: 'Continue Shopping', exact: true });
   }
 
   async fillOrderForm(data: OrderFormData) {

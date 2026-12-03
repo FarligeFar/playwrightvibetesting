@@ -17,7 +17,7 @@ const PRODUCTS = [
     desc: "Expand your laptop's connectivity with HDMI 4K, 3x USB-A, SD card reader, and 100W PD charging.",
     price: 34.99,
     discount: 15,
-    img: "https://loremflickr.com/400/400/usb,hub,technology?lock=42",
+    img: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='100%' height='100%' fill='%23e2e8f0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23475569' font-family='sans-serif' font-size='24'>USB-C Hub 7-in-1</text></svg>",
     imgAlt: "USB-C Hub 7-in-1 adapter in silver"
   },
   {
@@ -126,6 +126,13 @@ function fixedLogin() {
   showPage('products');
 }
 
+function logout() {
+  isLoggedIn = false;
+  cart = [];
+  updateCartBadge();
+  showPage('login');
+}
+
 /* ══════════════════════════════════════════
    PRODUCTS
 ══════════════════════════════════════════ */
@@ -146,6 +153,7 @@ function renderProducts() {
       </div>
       <div class="product-body">
         <div class="product-name">${p.name}</div>
+        <span class="badge-stock">${p.inStock === false ? 'Out of Stock' : 'In Stock'}</span>
         <div class="product-desc">${p.desc}</div>
         <div class="price-row">
           <span class="price-original">$${p.price.toFixed(2)}</span>
@@ -166,7 +174,8 @@ function renderProducts() {
 function fixedAddToCart(productId) {
   const product = PRODUCTS.find(p => p.id === productId);
   const qtyInput = document.getElementById('qty-' + productId);
-  const qty = parseInt(qtyInput.value);
+  const raw = qtyInput.value.trim();
+  const qty = /^\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
 
   if (!qty || qty < 1) {
     showToast('Please enter a valid quantity (minimum 1).', 'error');
@@ -320,8 +329,35 @@ function renderCheckoutSummary() {
 }
 
 function formatCardNumber(input) {
-  let val = input.value.replace(/\D/g, '').substring(0, 16);
+  let val = input.value.replace(/\D/g, '');
   input.value = val.replace(/(.{4})/g, '$1 ').trim();
+}
+
+function isValidLuhn(digits) {
+  let sum = 0;
+  let alt = false;
+  for (let i = digits.length - 1; i >= 0; i--) {
+    let n = parseInt(digits[i], 10);
+    if (alt) {
+      n *= 2;
+      if (n > 9) n -= 9;
+    }
+    sum += n;
+    alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+function isValidExpiry(val) {
+  const m = /^(\d{2})\/(\d{2})$/.exec(val.trim());
+  if (!m) return false;
+  const month = parseInt(m[1], 10);
+  const year = 2000 + parseInt(m[2], 10);
+  if (month < 1 || month > 12) return false;
+  const now = new Date();
+  const curYear = now.getFullYear();
+  const curMonth = now.getMonth() + 1;
+  return year > curYear || (year === curYear && month >= curMonth);
 }
 
 function formatExpiry(input) {
@@ -340,9 +376,9 @@ function fixedPlaceOrder() {
     { id: 'co-zip',       errId: 'err-zip',        test: v => /^\d{4,10}$/.test(v.trim()) },
     { id: 'co-email',     errId: 'err-email',      test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
     { id: 'co-phone',     errId: 'err-phone',      test: v => /^[\d\s\-\+\(\)]{7,20}$/.test(v.trim()) },
-    { id: 'co-card',      errId: 'err-card',       test: v => v.replace(/\s/g, '').length === 16 },
-    { id: 'co-expiry',    errId: 'err-expiry',     test: v => /^\d{2}\/\d{2}$/.test(v.trim()) },
-    { id: 'co-cvv',       errId: 'err-cvv',        test: v => /^\d{3,4}$/.test(v.trim()) },
+    { id: 'co-card',      errId: 'err-card',       test: v => { const d = v.replace(/\s/g, ''); return /^\d{16}$/.test(d) && isValidLuhn(d); } },
+    { id: 'co-expiry',    errId: 'err-expiry',     test: v => isValidExpiry(v) },
+    { id: 'co-cvv',       errId: 'err-cvv',        test: v => /^\d{3}$/.test(v.trim()) },
   ];
 
   checks.forEach(c => {
