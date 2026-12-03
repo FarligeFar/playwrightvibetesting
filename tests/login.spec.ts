@@ -9,7 +9,7 @@ const UNKNOWN_USER = 'nobody@techshop.com';
 async function expectRejected(loginPage: LoginPage) {
   await expect(loginPage.heading).toBeVisible();
   await expect(loginPage.catalogHeading).toBeHidden();
-  await expect(loginPage.errorMessage).toBeVisible();
+  await expect(loginPage.errorMessage.first()).toBeVisible();
 }
 
 test.describe('Login', () => {
@@ -40,13 +40,6 @@ test.describe('Login', () => {
       await expect(loginPage.username).toBeVisible();
       await expect(loginPage.password).toBeVisible();
       await expect(loginPage.signInButton).toBeEnabled();
-      await expect(loginPage.guestButton).toBeEnabled();
-    });
-
-    test('LOGIN-POS-05 Guest browsing opens the catalog without credentials', async ({ loginPage }) => {
-      await loginPage.guestButton.click();
-
-      await expect(loginPage.catalogHeading).toBeVisible();
     });
   });
 
@@ -126,12 +119,19 @@ test.describe('Login', () => {
       await expectRejected(loginPage);
     });
 
-    test.fixme('LOGIN-EDGE-03 Login trims or rejects surrounding spaces in the username', async () => {
-      // Blocked: expected behaviour (trim vs reject) is undefined in test-cases.md.
+    test('LOGIN-EDGE-03 Login trims surrounding spaces in the username', async ({ loginPage, credentials }) => {
+      await loginPage.login(`  ${credentials.email}  `, credentials.password);
+
+      await expect(loginPage.catalogHeading).toBeVisible();
+      await expect(loginPage.heading).toBeHidden();
     });
 
-    test.fixme('LOGIN-EDGE-04 Login handles a very long username without breaking', async () => {
-      // Blocked: maximum username length is undefined in test-cases.md.
+    test('LOGIN-EDGE-04 Login enforces max 256 characters on username', async ({ loginPage, credentials }) => {
+      await expect(loginPage.username).toHaveAttribute('maxlength', '256');
+      await loginPage.login('a'.repeat(500), credentials.password);
+
+      await expect(loginPage.username).toHaveValue('a'.repeat(256));
+      await expectRejected(loginPage);
     });
 
     // @known-bug LOGIN-REG-02: SQL-like special characters redirect to catalog

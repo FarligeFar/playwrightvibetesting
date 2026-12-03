@@ -6,7 +6,6 @@ export class LoginPage {
   readonly username: Locator;
   readonly password: Locator;
   readonly signInButton: Locator;
-  readonly guestButton: Locator;
   /** Does not exist in the app yet; recommend adding role="alert" to the error element. */
   readonly errorMessage: Locator;
   /** Does not exist in the app yet; recommend a Sign Out button once logged in. */
@@ -19,7 +18,6 @@ export class LoginPage {
     this.username = page.getByLabel('Username', { exact: true });
     this.password = page.getByLabel('Password', { exact: true });
     this.signInButton = page.getByRole('button', { name: 'Sign In', exact: true });
-    this.guestButton = page.getByRole('button', { name: 'Browse as Guest', exact: true });
     this.errorMessage = page.getByRole('alert');
     this.signOutButton = page.getByRole('button', { name: /sign out|log out/i });
     // Nav "Cart" is a plain div (no role); scope it to the navigation landmark.

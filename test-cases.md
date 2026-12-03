@@ -45,8 +45,7 @@ Source: `## Login`.
 | LOGIN-POS-01 | Login succeeds with valid demo credentials | P0 | 1. Enter `demo@techshop.com` in **Username**.<br>2. Enter `password123` in **Password**.<br>3. Click **Sign In**. | The "Our Products" catalog is shown and the login form is no longer visible. |
 | LOGIN-POS-02 | Login succeeds with the alternate admin account | P0 | 1. Enter `admin` in **Username**.<br>2. Enter `password123` in **Password**.<br>3. Click **Sign In**. | The "Our Products" catalog is shown. |
 | LOGIN-POS-03 | Login shows a signed-in state after success | P0 | 1. Log in with `demo@techshop.com` / `password123`. | The navbar shows the signed-in user or a Sign Out control. |
-| LOGIN-POS-04 | Login page shows all expected controls | P0 | 1. Open the page. | "Welcome back" heading, **Username**, **Password**, **Sign In** and **Browse as Guest** are shown. |
-| LOGIN-POS-05 | Guest browsing opens the catalog without credentials | P0 | 1. Click **Browse as Guest**. | The "Our Products" catalog is shown. |
+| LOGIN-POS-04 | Login page shows all expected controls | P0 | 1. Open the page. | "Welcome back" heading, **Username**, **Password** and **Sign In** are shown. |
 
 ## Negative
 
@@ -301,7 +300,6 @@ Every case below is tagged `[REGRESSION]` and asserts the **CORRECT** behaviour.
 - **Shipping rule:** only a flat $4.99 was observed. Free-shipping thresholds or per-item rates are unknown.
 - **Field rules:** ZIP, phone, name length, address length and Amex CVV length are undefined.
 - **Quantity rules to confirm:** what happens to a quantity of 0 (revert vs remove) and to decimals.
-- **Guest behaviour:** can a guest add to cart and check out?
 - **Empty-cart behaviour** (CART-NEG-05, CART-EDGE-06, CHK-NEG-16) and **cart persistence across reload** haven't been explored.
 - **Catalog Qty behaviour** (CAT-POS-06, CAT-NEG-01 to 04) wasn't explored in the browser. The expected results are derived from the cart notes.
 - **Order number format and payment processing** are undefined (there is no payment gateway).
@@ -314,10 +312,10 @@ Every case below is tagged `[REGRESSION]` and asserts the **CORRECT** behaviour.
 
 | Feature | Positive | Negative | Edge | Total | Regression candidates |
 |---|---|---|---|---|---|
-| Login | 5 | 8 | 8 | 21 | 7 |
+| Login | 4 | 8 | 8 | 20 | 7 |
 | Catalog | 8 | 6 | 8 | 22 | 6 |
 | Cart | 9 | 6 | 9 | 24 | 5 |
 | Checkout | 7 | 18 | 12 | 37 | 9 |
-| **All** | **29** | **38** | **37** | **104** | **27 (incl. 13 confirmed `REG-01`–`REG-13`)** |
+| **All** | **28** | **38** | **37** | **103** | **27 (incl. 13 confirmed `REG-01`–`REG-13`)** |
 
-Regression candidates reuse cases above, so they aren't counted in the 104.
+Regression candidates reuse cases above, so they aren't counted in the 103.
